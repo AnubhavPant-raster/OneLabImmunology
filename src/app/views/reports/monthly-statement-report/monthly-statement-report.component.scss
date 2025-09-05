@@ -1,0 +1,19 @@
+.vertical-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* optional spacing between items */
+  }
+  
+.vertical-item {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+  
+.overflow-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+  
