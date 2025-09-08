@@ -35,3 +35,6 @@ coverage
 # Angular build caches
 .angular/cache
 
+#file name
+src/environments/
+
