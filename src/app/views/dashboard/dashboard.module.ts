@@ -24,6 +24,7 @@ import { Piechart2Component } from './piechart2/piechart2.component';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { MatMenuModule } from '@angular/material/menu';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatTabsModule } from '@angular/material/tabs';
 
 
 @NgModule({
@@ -38,6 +39,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     DashboardRoutingModule,
     RiFlexLayoutModule,
     MatInputModule,
+    MatTabsModule,
     ReactiveFormsModule,
     MatDatepickerModule,
     MatNativeDateModule,

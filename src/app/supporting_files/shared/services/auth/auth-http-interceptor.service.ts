@@ -35,7 +35,7 @@ export class AuthHttpInterceptorService implements HttpInterceptor {
   `${lisBaseUrl}current-user`, `${lisBaseUrl}auth`,
   `${lisBaseUrl}users-by-name`, `${lisBaseUrl}users-update-password`,
   `${lisBaseUrl}send-otp`, `${lisBaseUrl}getOtpByUhid`,
-  `${lisBaseUrl}validateOtp`,`${lisBaseUrl}verify-otp`, 'assets/api/url-config.json', 'assets/api/permission-url.json',
+  `${lisBaseUrl}validateOtp`,`${lisBaseUrl}verify-otp`, `${lisBaseUrl}islicenseAvailable`,`${lisBaseUrl}getDepartmentWiseDashboardArray`,`${lisBaseUrl}download`,`${lisBaseUrl}upload`, 'assets/api/url-config.json', 'assets/api/permission-url.json',
     './assets/i18n/en.json', './assets/i18n/tamil.json'];
 
   constructor(private authService: AuthService, private router: Router,
@@ -69,9 +69,10 @@ export class AuthHttpInterceptorService implements HttpInterceptor {
     //   return this.handleApiRequest(req, next);
     // }
 
-    if (this.apiWithoutHeaders.some(u=>req.url.startsWith(u))) {
+    if (this.apiWithoutHeaders.some(u => req.url.includes(u))) {
       return this.handleApiRequest(req, next);
     }
+
 
     // Case 2: Protected APIs – must have token, userId and role
     if (!this.authService.getToken() || !this.authService.getUserId() || !this.authService.getRoleList()) {

@@ -5,7 +5,25 @@
         (click)="toggleSidenav()">
         <mat-icon fontSet="icon" fontIcon="icon-menu" riFxLayoutAlign="center center"></mat-icon>
     </button>
-    <lis-breadcrumb riFxFlex></lis-breadcrumb>
+    <lis-breadcrumb [licenseDays]="licenseDays" riFxFlex></lis-breadcrumb>
+    <span class="license-status ml-10"
+        [ngClass]="{
+            'license-green': licenseDays >= 30,
+            'license-yellow': licenseDays > 0 && licenseDays < 30,
+            'license-red': licenseDays <= 0
+        }"
+        *ngIf="licenseDays !== null">
+        <ng-container *ngIf="licenseDays >= 30">
+        License validity: Active
+        </ng-container>
+        <ng-container *ngIf="licenseDays > 0 && licenseDays < 30">
+        License validity: {{ licenseDays }} days left
+        </ng-container>
+        <ng-container *ngIf="licenseDays <= 0">
+        License validity: Expired
+        </ng-container>
+    </span>
+
 
     <div riFxLayout="row" riFxLayoutGap="20px">
         <span riFxLayoutAlign="center center" riFxHide.lt-sm [matMenuTriggerFor]="languageMenu"

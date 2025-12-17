@@ -16,7 +16,7 @@ import { registerLocaleData } from '@angular/common';
 import { AuthHttpInterceptorService } from './supporting_files/shared/services/auth/auth-http-interceptor.service';
 import { AuthService } from './supporting_files/shared/services/auth/auth.service';
 import { RouterModule } from '@angular/router';
-import { ExampleComponent } from './views/example/example.component';
+
 
 registerLocaleData(localeIn);
 
@@ -38,8 +38,7 @@ export const httpLoaderFactory = (httpClient: HttpClient): TranslateHttpLoader =
 
 @NgModule({
   declarations: [
-    AppComponent,
-    ExampleComponent
+    AppComponent
   ],
   imports: [
     BrowserModule,

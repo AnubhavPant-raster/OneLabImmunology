@@ -147,6 +147,7 @@ const classesToinclude = [
     ...classesToinclude,
     RiFlexLayoutModule,
     NgScrollbarModule,
+    BreadcrumbComponent,
     TranslateModule,
     FocusDirective,
     SessionsModule,

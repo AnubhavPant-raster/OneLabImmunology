@@ -1,5 +1,5 @@
 
-import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { isPresent, mapToHttpParams, processError } from '../../util/raster-utils';
 import { Observable, catchError, map, throwError, timeout } from 'rxjs';
@@ -238,6 +238,31 @@ export class HttpCoreApiService implements CrudOperations {
   }
 
 
+  public saveAsFormDataPlain(
+    url: string,
+    file: File,
+    callback: (data: any) => void,
+    errorCallback: (error: any) => void,
+    params?: HttpParams
+  ) {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(url, formData, {
+        headers: this.setTokenInHeaders(false, true),
+        params,
+        responseType: 'text',
+        observe: 'response'
+      })
+      .subscribe(
+        (response) => callback(response),
+        (error) =>
+          errorCallback ? errorCallback(error) : this.handleError(error)
+      );
+  }
+
+
+
   /**
  * @description - Search any Value.
  * @param searchUrl - Search URL.
@@ -369,6 +394,24 @@ export class HttpCoreApiService implements CrudOperations {
     }
 
     return headers;
+  }
+
+  public getBlobResponse(
+    url: string,
+    callback: (data: HttpResponse<Blob>) => void,
+    errorCallback: (error: any) => void,
+    params?: HttpParams
+  ) {
+    this.http.get(url, {
+        headers: this.setTokenInHeaders(),
+        params,
+        responseType: 'blob',
+        observe: 'response'
+      })
+      .subscribe(
+        (response) => callback(response),
+        (error) => this.handleHttpError(errorCallback, error)
+      );
   }
 
 
