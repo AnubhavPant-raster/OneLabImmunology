@@ -14,13 +14,13 @@ import { showErrorMessage } from 'src/app/supporting_files/shared/util/raster-ut
   styleUrls: ['./license-creation.component.scss']
 })
 export class LicenseCreationComponent {
-private mlkDownloadUrl = lisBaseUrl + 'download';
+  private mlkDownloadUrl = lisBaseUrl + 'download';
   private mrkUploadUrl = lisBaseUrl + 'upload';
   public LicenseFileControl = new FormControl();
   constructor(
     private coreApiService: HttpCoreApiService,
     private matSnackBar: MatSnackBar,
-  private router:Router) {
+    private router:Router) {
 
   }
 
@@ -89,11 +89,11 @@ private mlkDownloadUrl = lisBaseUrl + 'download';
 
 
   private getFileNameFromContentDisposition(cd: string | null): string {
-    if (!cd) return 'Rml_Lis_License.dat';
+    if (!cd) return 'Lis_LK.dat';
 
     const match = cd.match(/filename\*?=(?:UTF-8''|")?([^\";\n]+)/i);
 
-    return match && match[1] ? match[1].replace(/"/g, '') : 'Rml_Lis_License.dat';
+    return match && match[1] ? match[1].replace(/"/g, '') : 'Lis_LK.dat';
   }
 
 

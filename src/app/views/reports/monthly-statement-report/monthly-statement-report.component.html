@@ -200,28 +200,35 @@
       <div *ngIf="pagination.dataList$ | async as monthlyStatementReport">
         <mat-table
           class="secondary-table"
-          [dataSource]="monthlyStatementReport"
+          [dataSource]="displayedData"
         >
-          <ng-container matColumnDef="id">
-            <mat-header-cell
-              *matHeaderCellDef
-              riFxFlex="5"
-              riFxLayoutAlign="end center"
-            >
-              #
-            </mat-header-cell>
-            <mat-cell
-              *matCellDef="let element; let i = index"
-              riFxFlex="5"
-              riFxLayoutAlign="end center"
-            >
-              {{ pageable.number * pageable.size + i + 1 }}
-              <!-- {{element.id}} -->
-            </mat-cell>
-          </ng-container>
+         <ng-container matColumnDef="id">
+          <mat-header-cell
+            *matHeaderCellDef
+            riFxFlex="5"
+            riFxLayoutAlign="end center"
+            class="sortable-header"
+            (click)="toggleIndexSortLocal()"
+          >
+            #
+            <mat-icon class="sort-icon">
+              {{ indexSort === 'desc' ? 'arrow_upward' : 'arrow_downward' }}
+            </mat-icon>
+
+          </mat-header-cell>
+
+          <mat-cell
+            *matCellDef="let element; let _rowIndex = index"
+            riFxFlex="5"
+            riFxLayoutAlign="end center"
+          >
+            {{ element.rowNumber }}
+          </mat-cell>
+        </ng-container>
+
 
           <ng-container matColumnDef="billnumber">
-            <mat-header-cell *matHeaderCellDef>
+            <mat-header-cell *matHeaderCellDef (click)="toggleBillSort()">
               <span class="overflow-ellipsis" hisIsEllipsisActive
                 >Bill Number</span
               >

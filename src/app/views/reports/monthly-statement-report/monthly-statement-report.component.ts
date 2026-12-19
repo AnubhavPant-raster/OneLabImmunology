@@ -22,6 +22,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { PrintTemplateEnum } from 'src/app/supporting_files/shared/enums/print-template-enum.enum';
 import { Material } from 'src/app/supporting_files/shared/models/material';
 import { HttpParams } from '@angular/common/http';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-monthly-statement-report',
@@ -61,6 +62,10 @@ export class MonthlyStatementReportComponent extends AbstractMastersDirective
 
   public nextPageClient$ = new Subject<void>();
   public nextPageTest$ = new Subject<void>();
+  public indexSort: 'desc' | 'asc' = 'asc';
+  displayedData = new MatTableDataSource<any>([]);
+
+
 
   public exportTemplateEnum = PrintTemplateEnum.monthlyStatementReport;
 
@@ -95,6 +100,17 @@ export class MonthlyStatementReportComponent extends AbstractMastersDirective
   ngAfterViewInit(): void {
     super.ngAfterViewInit();
     this.initPaginator();
+    this.pagination.dataList$.subscribe(data => {
+      const withRowNumber = (data || []).map((item, index) => ({
+        ...item,
+        rowNumber: this.pageable.number * this.pageable.size + index + 1
+      }));
+
+      this.displayedData.data = withRowNumber;
+      this.applyIndexSort();
+    });
+
+
   }
 
   private initPaginator(): void {
@@ -150,4 +166,29 @@ export class MonthlyStatementReportComponent extends AbstractMastersDirective
     const filterValue = name.toLowerCase();
     return this.testList.filter(test => test?.name?.toLowerCase().includes(filterValue));
   }
+
+  toggleIndexSortLocal() {
+    this.indexSort = this.indexSort === 'asc' ? 'desc' : 'asc';
+
+    const current = [...this.displayedData.data];
+    this.displayedData.data = current.reverse();
+  }
+
+  private applyIndexSort() {
+    const sorted = [...this.displayedData.data];
+
+    sorted.sort((a, b) =>
+      this.indexSort === 'asc'
+        ? a.id - b.id
+        : b.id - a.id
+    );
+
+    this.displayedData.data = sorted;
+  }
+
+  toggleBillSort(){
+
+  }
+
+
 }

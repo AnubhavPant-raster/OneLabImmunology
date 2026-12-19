@@ -197,7 +197,7 @@ export class SigninComponent implements AfterViewInit, OnInit {
         this.router.navigate(['/login/license-creation']);
       }
     );
-}
+  }
 
 
 
@@ -271,13 +271,13 @@ export class SigninComponent implements AfterViewInit, OnInit {
     );
   }
 
-  showLicensePopup(message: string) {
-    this.dialog.open(LicenseStatusComponent, {
-      width: '350px',
-      data: { message },
-      disableClose: true
-    });
-  }
+  // showLicensePopup(message: string) {
+  //   this.dialog.open(LicenseStatusComponent, {
+  //     width: '350px',
+  //     data: { message },
+  //     disableClose: true
+  //   });
+  // }
 
   private focusInvalidField() {
     this.formControlCollections['_results'].forEach((element: any) => {

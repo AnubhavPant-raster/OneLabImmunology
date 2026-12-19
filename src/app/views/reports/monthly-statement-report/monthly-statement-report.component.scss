@@ -16,4 +16,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-  
+
+.sortable-header mat-icon {
+  font-size: 16px;
+  opacity: 0.25;
+  vertical-align: middle;
+  transition: opacity 0.15s ease;
+}
+
+.sortable-header mat-icon.active {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+.sort-icon{
+  color: black !important;
+}

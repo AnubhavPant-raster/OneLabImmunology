@@ -29,7 +29,6 @@ export class LicenseStatusComponent {
   }
 
   close(): void {
-    
     localStorage.setItem('licensePopupAcknowledged', 'true');
     this.dialogRef.close();
   }
